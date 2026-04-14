@@ -1,0 +1,58 @@
+query ListAllChallenges @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only lists available challenges without revealing sensitive information.") {
+  challenges {
+    id
+    title
+    description
+    difficulty
+    category
+    points
+  }
+}
+
+query GetChallengeDetails($id: UUID!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it retrieves details for a specific challenge.") {
+  challenge(id: $id) {
+    id
+    title
+    description
+    difficulty
+    flag # Note: In a real app, you'd likely restrict flag access further!
+    category
+    points
+    hints_on_challenge {
+      hintText
+      cost
+      order
+    }
+  }
+}
+
+mutation CreateNewUser($username: String!, $email: String!, $passwordHash: String!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public for new user registration.") {
+  user_insert(data: {
+    username: $username,
+    email: $email,
+    passwordHash: $passwordHash,
+    createdAt_expr: "request.time",
+    lastLoginAt_expr: "request.time"
+  }) {
+    id
+  }
+}
+
+mutation SubmitChallengeAttempt($challengeId: UUID!, $status: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it records a user's attempt at a challenge.") {
+  userChallenge_upsert(
+    data: {
+      userId_expr: "auth.uid",
+      challengeId: $challengeId,
+      status: $status,
+      attemptCount_update: [{ inc: 1 }],
+      createdAt_expr: "request.time"
+    },
+    key: {
+      userId_expr: "auth.uid",
+      challengeId: $challengeId
+    }
+  ) {
+    userId
+    challengeId
+  }
+}

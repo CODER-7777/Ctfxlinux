@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Stores the progress of a user in the CyberBandit challenge.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique ID of the user." },
+        "displayName": { "type": "string", "description": "The display name of the user." },
+        "email": { "type": "string", "description": "The email address of the user." },
+        "completedLevels": { 
+          "type": "array", 
+          "items": { "type": "integer" },
+          "description": "List of level IDs the user has completed." 
+        },
+        "lastLogin": { "type": "string", "format": "date-time", "description": "The timestamp of the user's last login." },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "The role of the user." },
+        "rollNo": { "type": "string", "description": "The roll number of the junior." },
+        "batch": { "type": "string", "description": "The batch of the junior." },
+        "commandLog": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Log of commands executed by the user."
+        }
+      },
+      "required": ["uid", "displayName", "email", "completedLevels", "lastLogin", "role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProgress",
+      "description": "User profile and progress data."
+    }
+  }
+}

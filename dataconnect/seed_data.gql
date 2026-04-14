@@ -1,0 +1,126 @@
+mutation CreateDemoData @transaction {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "PlayerOne",
+      email: "playerone@example.com",
+      passwordHash: "hashedpassword1",
+      createdAt: "2023-01-01T10:00:00Z",
+      lastLoginAt: "2023-11-20T15:30:00Z",
+      bio: "An enthusiastic hacker.",
+      score: 150
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "CyberWarrior",
+      email: "cyberwarrior@example.com",
+      passwordHash: "hashedpassword2",
+      createdAt: "2023-02-15T11:00:00Z",
+      lastLoginAt: "2023-11-20T16:00:00Z",
+      bio: "Master of algorithms.",
+      score: 200
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440002",
+      username: "CodeNinja",
+      email: "codeninja@example.com",
+      passwordHash: "hashedpassword3",
+      createdAt: "2023-03-10T12:00:00Z",
+      lastLoginAt: "2023-11-20T17:00:00Z",
+      score: 120
+    }
+  ])
+  challenge_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440010",
+      title: "Beginner Reversing",
+      description: "A simple crackme to get started with reverse engineering.",
+      difficulty: "Easy",
+      flag: "FDC{EASY_PEASY_REVERSING}",
+      createdAt: "2023-01-05T10:00:00Z",
+      category: "Reverse Engineering",
+      points: 100
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440011",
+      title: "Web Exploit 101",
+      description: "Find the vulnerability and exploit this web application.",
+      difficulty: "Medium",
+      flag: "FDC{XSS_IS_FUN}",
+      createdAt: "2023-02-20T11:00:00Z",
+      category: "Web Security",
+      points: 200
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440012",
+      title: "Binary Bomb",
+      description: "Defuse the binary bomb by entering the correct phrases.",
+      difficulty: "Hard",
+      flag: "FDC{B0MB_D3FUS3D}",
+      createdAt: "2023-03-15T12:00:00Z",
+      category: "Binary Exploitation",
+      points: 300
+    }
+  ])
+  userChallenge_insertMany(data: [
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      challengeId: "550e8400-e29b-41d4-a716-446655440010",
+      status: "Solved",
+      attemptCount: 1,
+      createdAt: "2023-01-06T10:30:00Z",
+      solvedAt: "2023-01-06T11:00:00Z"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      challengeId: "550e8400-e29b-41d4-a716-446655440010",
+      status: "Solved",
+      attemptCount: 2,
+      createdAt: "2023-01-07T14:00:00Z",
+      solvedAt: "2023-01-07T15:00:00Z"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      challengeId: "550e8400-e29b-41d4-a716-446655440011",
+      status: "Attempted",
+      attemptCount: 5,
+      createdAt: "2023-02-22T09:00:00Z"
+    }
+  ])
+  hint_insertMany(data: [
+    {
+      challengeId: "550e8400-e29b-41d4-a716-446655440010",
+      hintText: "Look for string literals in the binary.",
+      order: 1,
+      cost: 10,
+      createdAt: "2023-01-05T10:15:00Z"
+    },
+    {
+      challengeId: "550e8400-e29b-41d4-a716-446655440011",
+      hintText: "Try to inject script tags.",
+      order: 1,
+      cost: 20,
+      createdAt: "2023-02-20T11:30:00Z"
+    }
+  ])
+  leaderboardEntry_insertMany(data: [
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      totalScore: 200,
+      challengesSolvedCount: 1,
+      lastSolvedAt: "2023-01-07T15:00:00Z"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      totalScore: 150,
+      challengesSolvedCount: 1,
+      lastSolvedAt: "2023-01-06T11:00:00Z"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440002",
+      totalScore: 120,
+      challengesSolvedCount: 0,
+      lastSolvedAt: "2023-03-10T12:00:00Z"
+    }
+  ])
+}

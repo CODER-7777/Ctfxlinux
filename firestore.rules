@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId}
+    // Fields:
+    //   - uid: string (required) - The user's unique ID
+    //   - displayName: string (required) - The user's display name
+    //   - email: string (required) - The user's email address
+    //   - completedLevels: list (required) - List of completed level IDs
+    //   - lastLogin: string (required) - ISO 8601 timestamp
+    //   - role: string (required) - 'admin' or 'user'
+    //   - rollNo: string (optional) - The user's roll number
+    //   - batch: string (optional) - The user's batch
+    //   - commandLog: list (optional) - List of commands executed
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "vivekanandamansoju@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'completedLevels', 'lastLogin', 'role']) &&
+             data.uid is string && data.uid.size() > 0 &&
+             data.displayName is string && data.displayName.size() > 0 && data.displayName.size() < 100 &&
+             data.email is string && data.email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") &&
+             data.completedLevels is list &&
+             data.lastLogin is string &&
+             data.role in ['admin', 'user'] &&
+             (!('rollNo' in data) || (data.rollNo is string && data.rollNo.size() < 50)) &&
+             (!('batch' in data) || (data.batch is string && data.batch.size() < 50)) &&
+             (!('commandLog' in data) || (data.commandLog is list && data.commandLog.size() < 1000));
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid;
+    }
+
+    function roleUnchanged() {
+      return !('role' in request.resource.data) || request.resource.data.role == resource.data.role;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Users can read their own profile, admins can read all
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Users can create their own profile as 'user', admins can create any
+      allow create: if isAuthenticated() && isValidUser(request.resource.data) && 
+                    ((isOwner(userId) && request.resource.data.role == 'user') || isAdmin());
+      
+      // Users can update their own profile (except role), admins can update any
+      allow update: if isAuthenticated() && isValidUser(request.resource.data) && 
+                    ((isOwner(userId) && roleUnchanged()) || isAdmin());
+      
+      // Only admins can delete
+      allow delete: if isAdmin();
+    }
+  }
+}

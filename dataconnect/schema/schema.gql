@@ -1,0 +1,44 @@
+type User @table {
+  username: String!
+  email: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  lastLoginAt: Timestamp!
+  bio: String
+  profilePictureUrl: String
+  score: Int
+}
+
+type Challenge @table {
+  title: String!
+  description: String!
+  difficulty: String!
+  flag: String!
+  createdAt: Timestamp!
+  category: String
+  points: Int
+}
+
+type UserChallenge @table(key: ["user", "challenge"]) {
+  user: User!
+  challenge: Challenge!
+  status: String!
+  attemptCount: Int!
+  createdAt: Timestamp!
+  solvedAt: Timestamp
+}
+
+type Hint @table {
+  challenge: Challenge!
+  hintText: String!
+  order: Int!
+  cost: Int
+  createdAt: Timestamp!
+}
+
+type LeaderboardEntry @table {
+  user: User!
+  totalScore: Int!
+  challengesSolvedCount: Int!
+  lastSolvedAt: Timestamp!
+}

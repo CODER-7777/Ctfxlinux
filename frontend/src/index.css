@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Share Tech Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cyber-bg: #0d0221;
+  --color-cyber-blue: #00ffff;
+  --color-cyber-pink: #ff00ff;
+  --color-cyber-yellow: #ffff00;
+  --color-cyber-green: #00ff66;
+  --color-cyber-red: #ff0033;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-gray-200 font-sans selection:bg-cyber-pink selection:text-white;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .cyber-border {
+    @apply border border-cyber-blue/30 shadow-[0_0_15px_rgba(0,255,255,0.1)];
+  }
+
+  .cyber-text-glow {
+    @apply text-cyber-blue drop-shadow-[0_0_8px_rgba(0,255,255,0.8)];
+  }
+
+  .cyber-pink-glow {
+    @apply text-cyber-pink drop-shadow-[0_0_8px_rgba(255,0,255,0.8)];
+  }
+
+  .cyber-button {
+    @apply relative px-6 py-2 bg-transparent border border-cyber-blue text-cyber-blue uppercase tracking-widest font-bold transition-all duration-300 hover:bg-cyber-blue hover:text-cyber-bg hover:shadow-[0_0_20px_rgba(0,255,255,0.5)] active:scale-95;
+  }
+
+  .cyber-input {
+    @apply bg-black/40 border border-cyber-blue/50 p-3 text-cyber-blue focus:outline-none focus:border-cyber-blue focus:ring-1 focus:ring-cyber-blue/50 font-mono;
+  }
+}
+
+/* Scanline & Vignette effect */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 3px 100%;
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0% { transform: translate(0) skew(0deg); }
+  20% { transform: translate(-2px, 2px) skew(-2deg); text-shadow: -2px 0 red, 2px 0 blue; }
+  40% { transform: translate(-2px, -2px) skew(2deg); text-shadow: 2px 0 red, -2px 0 blue; }
+  60% { transform: translate(2px, 2px) skew(-1deg); text-shadow: -2px 0 red, 2px 0 blue; }
+  80% { transform: translate(2px, -2px) skew(1deg); text-shadow: 2px 0 red, -2px 0 blue; }
+  100% { transform: translate(0) skew(0deg); text-shadow: none; }
+}
+
+.screen-glitch {
+  animation: glitch 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+}
+
+.glitch-hover:hover {
+  animation: glitch 0.3s infinite;
+}
+
+/* CRT Flicker */
+@keyframes flicker {
+  0% { opacity: 0.97; }
+  5% { opacity: 0.95; }
+  10% { opacity: 0.9; }
+  15% { opacity: 0.95; }
+  20% { opacity: 0.98; }
+  25% { opacity: 0.95; }
+  30% { opacity: 0.9; }
+  35% { opacity: 0.95; }
+  40% { opacity: 0.98; }
+  45% { opacity: 0.95; }
+  50% { opacity: 0.9; }
+  55% { opacity: 0.95; }
+  60% { opacity: 0.98; }
+  65% { opacity: 0.95; }
+  70% { opacity: 0.9; }
+  75% { opacity: 0.95; }
+  80% { opacity: 0.98; }
+  85% { opacity: 0.95; }
+  90% { opacity: 0.9; }
+  95% { opacity: 0.95; }
+  100% { opacity: 0.98; }
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
